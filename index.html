@@ -3,65 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>من حنين لـ محمد ❤️</title>
+<title>Happy Birthday</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma}
-body{background:#ffeef5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:white;width:100%;max-width:420px;border-radius:25px;padding:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-h1{color:#ff4d7e;font-size:26px;margin-bottom:10px}
-p{color:#555;line-height:1.7}
-input{width:100%;padding:13px;border:2px solid #ffc2d4;border-radius:15px;text-align:center;font-size:18px;margin:15px 0;outline:none}
-button{background:#ff4d7e;color:white;border:none;padding:13px 25px;border-radius:20px;font-size:17px;cursor:pointer;width:100%}
-.hint{font-size:13px;color:#999;margin-top:10px}
-.hidden{display:none}
-.envelope{font-size:100px;cursor:pointer;animation:beat 1s infinite}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.photos img{width:100%;border-radius:20px;margin:10px 0}
-.letter{background:#fff5f8;border-radius:20px;padding:18px;text-align:right;font-size:16px;line-height:1.9;color:#333}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#e8e8f5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px}
+.card{background:#fff;width:100%;max-width:420px;border-radius:25px;padding:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+h1{margin:10px 0 5px}
+input{width:100%;padding:14px;border-radius:15px;border:0;background:#f0f0f7;text-align:center;font-size:18px;outline:none;margin:15px 0}
+button{width:100%;padding:14px;border:0;border-radius:15px;background:linear-gradient(90deg,#ff8fab,#b388ff);color:#fff;font-size:18px;font-weight:bold;cursor:pointer}
+.hint{font-size:13px;color:#888;margin-top:10px}
+#envelopePage,#mainPage{display:none}
+.envelope{font-size:100px;cursor:pointer}
+.polaroid{background:#fff;padding:10px 10px 25px;box-shadow:0 5px 15px rgba(0,0,0,.15);transform:rotate(-3deg);margin:15px auto;width:85%}
+.polaroid:nth-child(even){transform:rotate(3deg)}
+.polaroid img{width:100%;border-radius:5px}
+.letter{background:#fff;border-radius:15px;padding:18px;text-align:right;line-height:1.9;font-size:16px;margin:20px 0}
+.heart{font-size:30px}
 </style>
 </head>
 <body>
-<div class="card" id="lock">
-  <div style="font-size:50px">🔒</div>
-  <h1>من حنين لـ محمد</h1>
-  <p>في رسالة مستنياك... بس ليها باسورد 👀❤️</p>
-  <input id="pass" type="text" placeholder="اكتب الباسورد هنا">
-  <button onclick="check()">افتح الرسالة 💌</button>
-  <div class="hint">تلميح: اول يوم اكلمنا فيه</div>
-  <p id="err" style="color:red;margin-top:10px"></p>
-</div>
-<div class="card hidden" id="envScreen">
-  <h1>وصلتك رسالة يا محمد ❤️</h1>
-  <p>دوس على الظرف عشان تفتحه</p>
-  <div class="envelope" onclick="openEnv()">💌</div>
-  <p>من حنين ليك انت لوحدك</p>
-</div>
-<div class="card hidden" id="msgScreen" style="max-width:500px">
-  <h1>كل سنة وانت طيب يا محمد 🎂❤️</h1>
-  <div class="photos">
-    <img src="jpg.1">
-    <img src="jpg.2">
-    <img src="jpg.3">
-  </div>
-  <div class="letter">حبيبي مادو كل سنة وانت طيب يا عيوني وعقبال مليون سنة واحنا مع بعض لحد ما نبقى في بيتنا يارب. عايزاك تعرف اني معاك ودايماً في ضهرك، انت هديتي ونور عيني وكل حاجة في حياتي. انا مليش غيرك ومش عايزة من الدنيا غيرك، ربنا يخليك ليا وميحرمنيش منك ابداً يا عين نونتك 😍❤️
 
-- حنين ❤️</div>
-  <br>
-  <button onclick="alert('حنين بتحبك أوي ❤️')">رد عليها ❤️</button>
+<!-- صفحة الباسورد -->
+<div class="card" id="passPage">
+<div style="font-size:50px">🧸</div>
+<h1>🔒 استنى استنى!</h1>
+<p>الجواب ده سر، اكتب الباسورد</p>
+<input id="passInput" type="password" placeholder="اكتب الباسورد">
+<button onclick="checkPass()">🥺 افتح الجواب</button>
+<p class="hint">Hint: 🥺 تاريخ أول مرة اتقابلنا</p>
+<p id="wrong" style="color:red;display:none">انت نسيت مره اول اتقابلنا كانت امتي ولا ايه 🥺</p>
 </div>
+
+<!-- صفحة الظرف -->
+<div class="card" id="envelopePage">
+<h1>شاطر</h1>
+<div class="envelope" onclick="openLetter()">💌</div>
+<p>دوس ع الجواب</p>
+</div>
+
+<!-- صفحة الهدية -->
+<div class="card" id="mainPage">
+<h2 style="color:#ff5c8a">ماده ♡</h2>
+<p>✦ دواب مخصوص ليك ✦</p>
+<div class="letter">
+كل سنة وانت طيب يا عيوني وعقبال مليون سنة واحنا مع بعض لحد ما نبقى في بيتنا يارب.<br><br>
+عايزاك تعرف اني معاك ودايماً في ضهرك، انت هديتي ونور عيني وكل حاجة في حياتي. انا مليش غيرك ومش عايزة من الدنيا غيرك، ربنا يخليك ليا وميحرمنيش منك ابداً يا عين نوتك ❤️😍<br><br>
+بحبكك يمحمدد انت هديتي من ربنا يعوضني بيها من اي حاجه قبلك يحبيب ايامي ❤️🫂
+<br><br>
+<div style="text-align:center">مريم</div>
+</div>
+
+<div class="polaroid"><img src="jpg.1"></div>
+<div class="polaroid"><img src="jpg.2"></div>
+<div class="polaroid"><img src="jpg.3"></div>
+
+<div class="heart">💗</div>
+</div>
+
 <script>
-function check(){
-  let v=document.getElementById('pass').value.trim();
-  if(v==="4/10/2016" || v==="4102026"){
-    document.getElementById('lock').classList.add('hidden');
-    document.getElementById('envScreen').classList.remove('hidden');
+function checkPass(){
+  var v = document.getElementById('passInput').value;
+  if(v === '4102026'){
+    document.getElementById('passPage').style.display='none';
+    document.getElementById('envelopePage').style.display='block';
   } else {
-    document.getElementById('err').innerText="الباسورد غلط يا محمد 😂 حاول تاني";
+    document.getElementById('wrong').style.display='block';
   }
 }
-function openEnv(){
-  document.getElementById('envScreen').classList.add('hidden');
-  document.getElementById('msgScreen').classList.remove('hidden');
+function openLetter(){
+  document.getElementById('envelopePage').style.display='none';
+  document.getElementById('mainPage').style.display='block';
 }
 </script>
 </body>
