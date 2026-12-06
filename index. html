@@ -52,7 +52,7 @@ button{background:#ff4d7e;color:white;border:none;padding:13px 25px;border-radiu
 <script>
 function check(){
   let v=document.getElementById('pass').value.trim();
-  if(v==="4/10/2016" || v==="4102016"){
+  if(v==="4/10/2016" || v==="4102026"){
     document.getElementById('lock').classList.add('hidden');
     document.getElementById('envScreen').classList.remove('hidden');
   } else {
